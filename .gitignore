@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pdm-python
+.pdm-build/
+__pypackages__/
+.ipynb_checkpoints/
+.DS_Store
+.streamlit/secrets.toml

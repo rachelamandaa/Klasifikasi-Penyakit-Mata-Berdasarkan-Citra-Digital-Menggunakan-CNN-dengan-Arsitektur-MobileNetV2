@@ -1,0 +1,24 @@
+[project]
+name = "uap-klasifikasi-penyakit-mata"
+version = "1.0.0"
+description = "Klasifikasi penyakit mata dari citra fundus dengan MobileNetV2 dan DenseNet121 (UAP Machine Learning UMM)"
+authors = [{ name = "Rachel Amanda Fausta" }]
+requires-python = ">=3.10,<3.14"
+readme = "README.md"
+dependencies = [
+    "streamlit==1.68.0",
+    "tensorflow-cpu==2.21.0; sys_platform != 'darwin'",
+    "tensorflow==2.21.0; sys_platform == 'darwin'",
+    "keras==3.15.1",
+    "numpy",
+    "pandas",
+    "pillow",
+    "altair",
+    "opencv-python-headless",
+]
+
+[tool.pdm]
+distribution = false
+
+[tool.pdm.scripts]
+start = "streamlit run app.py"

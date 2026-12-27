@@ -1,0 +1,91 @@
+{
+  "class_names": [
+    "cataract",
+    "diabetic_retinopathy",
+    "glaucoma",
+    "normal"
+  ],
+  "img_size": 224,
+  "input_range": "0-255 RGB (preprocessing sudah di dalam model)",
+  "models": {
+    "MobileNetV2": {
+      "file": "models/mobilenetv2.keras",
+      "last_conv_layer": "out_relu",
+      "metrics": {
+        "Accuracy": 0.8591772151898734,
+        "Precision (macro)": 0.8641860634077438,
+        "Recall (macro)": 0.8566544095998668,
+        "F1-score (macro)": 0.8567150544846287,
+        "Parameter (juta)": 2.586948,
+        "Waktu training (menit)": 18.98656146923701,
+        "Inferensi (ms/citra)": 22.422932371308534
+      }
+    },
+    "DenseNet121": {
+      "file": "models/densenet121.keras",
+      "last_conv_layer": "relu",
+      "metrics": {
+        "Accuracy": 0.8955696202531646,
+        "Precision (macro)": 0.8985478353327323,
+        "Recall (macro)": 0.8926807363791627,
+        "F1-score (macro)": 0.8920474354569862,
+        "Parameter (juta)": 7.300932,
+        "Waktu training (menit)": 32.05519047180812,
+        "Inferensi (ms/citra)": 23.970780493337895
+      }
+    }
+  },
+  "evaluation": {
+    "MobileNetV2": {
+      "Accuracy": 0.8591772151898734,
+      "Precision (macro)": 0.8641860634077438,
+      "Recall (macro)": 0.8566544095998668,
+      "F1-score (macro)": 0.8567150544846287,
+      "Parameter (juta)": 2.586948,
+      "Waktu training (menit)": 18.98656146923701,
+      "Inferensi (ms/citra)": 22.422932371308534
+    },
+    "DenseNet121": {
+      "Accuracy": 0.8955696202531646,
+      "Precision (macro)": 0.8985478353327323,
+      "Recall (macro)": 0.8926807363791627,
+      "F1-score (macro)": 0.8920474354569862,
+      "Parameter (juta)": 7.300932,
+      "Waktu training (menit)": 32.05519047180812,
+      "Inferensi (ms/citra)": 23.970780493337895
+    },
+    "MobileNetV2 + TTA": {
+      "Accuracy": 0.8528481012658228,
+      "Precision (macro)": 0.8571893610744323,
+      "Recall (macro)": 0.850450269978442,
+      "F1-score (macro)": 0.8506856720545637,
+      "Parameter (juta)": 2.586948,
+      "Waktu training (menit)": 18.98656146923701,
+      "Inferensi (ms/citra)": 2.347645125811613
+    },
+    "DenseNet121 + TTA": {
+      "Accuracy": 0.8955696202531646,
+      "Precision (macro)": 0.8967612447427848,
+      "Recall (macro)": 0.8927053966285178,
+      "F1-score (macro)": 0.8919125172041547,
+      "Parameter (juta)": 7.300932,
+      "Waktu training (menit)": 32.05519047180812,
+      "Inferensi (ms/citra)": 4.981267301342156
+    },
+    "Ensemble (MobileNetV2 + DenseNet121) + TTA": {
+      "Accuracy": 0.8908227848101266,
+      "Precision (macro)": 0.8944434566145092,
+      "Recall (macro)": 0.8879479219651313,
+      "F1-score (macro)": 0.8873826415880414,
+      "Parameter (juta)": 9.88788,
+      "Waktu training (menit)": 51.04175194104513,
+      "Inferensi (ms/citra)": 7.328912427153769
+    }
+  },
+  "split": {
+    "train": 2949,
+    "validation": 632,
+    "test": 632
+  },
+  "dataset": "https://www.kaggle.com/datasets/gunavenkatdoddi/eye-diseases-classification"
+}
