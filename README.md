@@ -1,37 +1,29 @@
-# 👁️ EyeScan: Klasifikasi Penyakit Mata Berdasarkan Citra Digital
+# Klasifikasi Penyakit Mata Berdasarkan Citra Digital Menggunakan Convolutional Neural Network dengan Arsitektur MobileNetV2
 
-**Klasifikasi Penyakit Mata Berdasarkan Citra Digital Menggunakan Convolutional Neural Network dengan Arsitektur MobileNetV2**
-
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](LINK_LIVE_DEMO)
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange)
-![Akurasi terbaik](https://img.shields.io/badge/Akurasi%20terbaik-89.56%25-brightgreen)
-![Kelas](https://img.shields.io/badge/Kelas-4-purple)
-
-> **Live demo:** LINK_LIVE_DEMO
+Proyek Ujian Akhir Praktikum (UAP) mata kuliah Machine Learning, Laboratorium Informatika, Universitas Muhammadiyah Malang.
 
 | | |
 |---|---|
-| **Nama** | Rachel Amanda Fausta |
-| **NIM** | 202310370311386 |
-| **Mata kuliah** | Machine Learning (Ujian Akhir Praktikum) |
-| **Institusi** | Laboratorium Informatika, Universitas Muhammadiyah Malang |
+| Nama | Rachel Amanda Fausta |
+| NIM | 202310370311386 |
+| Mata kuliah | Machine Learning (Ujian Akhir Praktikum) |
+| Live demo | LINK_LIVE_DEMO |
 
 ---
 
-## 📋 Daftar Isi
-- [Deskripsi Proyek](#-deskripsi-proyek)
-- [Dataset](#-dataset)
-- [Model yang Digunakan](#-model-yang-digunakan)
-- [Hasil dan Analisis](#-hasil-dan-analisis)
-- [Fitur Aplikasi Web](#-fitur-aplikasi-web)
-- [Instalasi dan Menjalankan Aplikasi](#-instalasi-dan-menjalankan-aplikasi)
-- [Struktur Repository](#-struktur-repository)
-- [Live Demo](#-live-demo)
+## Daftar Isi
+1. [Deskripsi Proyek](#1-deskripsi-proyek)
+2. [Dataset](#2-dataset)
+3. [Model yang Digunakan](#3-model-yang-digunakan)
+4. [Hasil dan Analisis](#4-hasil-dan-analisis)
+5. [Fitur Aplikasi Web](#5-fitur-aplikasi-web)
+6. [Instalasi dan Menjalankan Aplikasi](#6-instalasi-dan-menjalankan-aplikasi)
+7. [Struktur Repository](#7-struktur-repository)
+8. [Live Demo](#8-live-demo)
 
 ---
 
-## 🎯 Deskripsi Proyek
+## 1. Deskripsi Proyek
 
 ### Latar belakang
 Katarak, glaukoma, dan retinopati diabetik termasuk penyebab utama gangguan penglihatan dan kebutaan. Ketiganya dapat terlihat pada **citra fundus**, yaitu foto bagian dalam mata (retina, *optic disc*, dan pembuluh darah). Pemeriksaan citra fundus secara manual membutuhkan dokter spesialis dan waktu, sehingga sistem klasifikasi otomatis berbasis *deep learning* dapat membantu proses skrining awal.
@@ -45,7 +37,7 @@ Katarak, glaukoma, dan retinopati diabetik termasuk penyebab utama gangguan peng
 
 ---
 
-## 📊 Dataset
+## 2. Dataset
 
 | | |
 |---|---|
@@ -78,7 +70,7 @@ Data dibagi secara *stratified* dengan rasio **70:15:15** (latih : validasi : uj
 
 ---
 
-## 🏗️ Model yang Digunakan
+## 3. Model yang Digunakan
 
 Kedua model memakai **transfer learning** dari bobot ImageNet dengan *head* klasifikasi yang sama agar perbandingannya adil:
 
@@ -94,12 +86,12 @@ GlobalAveragePooling2D → Dropout(0.3) → Dense(256, ReLU) → Dropout(0.3)
 Dense(4, Softmax)
 ```
 
-### 1️⃣ MobileNetV2 (model utama)
+### 3.1 MobileNetV2 (model utama)
 - Arsitektur ringan berbasis *depthwise separable convolution* dan *inverted residual block*, dirancang untuk perangkat dengan sumber daya terbatas.
 - Preprocessing: skala piksel ke rentang [-1, 1].
 - **2,59 juta parameter**, ukuran file model **10,9 MB**.
 
-### 2️⃣ DenseNet121 (model pembanding)
+### 3.2 DenseNet121 (model pembanding)
 - Setiap layer terhubung ke semua layer sesudahnya dalam satu *dense block*, sehingga fitur dipakai ulang secara efisien dan aliran gradien lebih lancar.
 - Preprocessing: skala piksel ke [0, 1] lalu normalisasi mean/std ImageNet.
 - **7,30 juta parameter**, ukuran file model **30,7 MB**.
@@ -123,7 +115,7 @@ Konfigurasi lain: optimizer Adam, loss *sparse categorical crossentropy*, batch 
 
 ---
 
-## 📈 Hasil dan Analisis
+## 4. Hasil dan Analisis
 
 ### Perbandingan model pada data uji (632 citra)
 
@@ -179,7 +171,7 @@ Garis putus-putus menandai awal tahap *fine-tuning*.
 
 ---
 
-## ✨ Fitur Aplikasi Web
+## 5. Fitur Aplikasi Web
 
 Aplikasi dibuat dengan **Streamlit** dan di-deploy di **Streamlit Community Cloud**.
 
@@ -192,7 +184,7 @@ Aplikasi dibuat dengan **Streamlit** dan di-deploy di **Streamlit Community Clou
 
 ---
 
-## 🚀 Instalasi dan Menjalankan Aplikasi
+## 6. Instalasi dan Menjalankan Aplikasi
 
 ### Prasyarat
 - Python 3.10–3.13
@@ -238,7 +230,7 @@ Buka `notebook/UAP_ML_Klasifikasi_Penyakit_Mata.ipynb` di Google Colab, aktifkan
 
 ---
 
-## 📁 Struktur Repository
+## 7. Struktur Repository
 
 ```
 uap-klasifikasi-penyakit-mata/
@@ -261,16 +253,16 @@ uap-klasifikasi-penyakit-mata/
 
 ---
 
-## 🌐 Live Demo
+## 8. Live Demo
 
-**Coba aplikasinya di sini:** LINK_LIVE_DEMO
+Aplikasi dapat dicoba melalui tautan berikut: LINK_LIVE_DEMO
 
 ---
 
-## ⚠️ Disclaimer
+## Catatan
 Aplikasi ini merupakan proyek akademik dan **bukan alat diagnosis medis**. Hasil prediksi tidak menggantikan pemeriksaan oleh dokter spesialis mata.
 
-## 📚 Referensi
+## Referensi
 - Dataset: [Eye Diseases Classification, Kaggle](https://www.kaggle.com/datasets/gunavenkatdoddi/eye-diseases-classification)
 - Sandler, M., dkk. (2018). *MobileNetV2: Inverted Residuals and Linear Bottlenecks*. CVPR.
 - Huang, G., dkk. (2017). *Densely Connected Convolutional Networks*. CVPR.
