@@ -7,7 +7,7 @@ Proyek Ujian Akhir Praktikum (UAP) mata kuliah Machine Learning, Laboratorium In
 | Nama | Rachel Amanda Fausta |
 | NIM | 202310370311386 |
 | Mata kuliah | Machine Learning (Ujian Akhir Praktikum) |
-| Live demo | LINK_LIVE_DEMO |
+| Live demo | https://klasifikasi-penyakit-mata-rachel.streamlit.app |
 
 ---
 
@@ -255,7 +255,7 @@ uap-klasifikasi-penyakit-mata/
 
 ## 8. Live Demo
 
-Aplikasi dapat dicoba melalui tautan berikut: LINK_LIVE_DEMO
+Aplikasi dapat dicoba melalui tautan berikut: https://klasifikasi-penyakit-mata-rachel.streamlit.app
 
 ---
 
